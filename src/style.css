@@ -1,0 +1,70 @@
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  color: #172b27;
+  background: #eef2ed;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, select, input { font: inherit; }
+button, select {
+  border: 1px solid #d4ddd3;
+  border-radius: 9px;
+  color: inherit;
+  background: #fff;
+  padding: .65rem .8rem;
+}
+button { cursor: pointer; }
+button:hover:not(:disabled), select:hover { background: #edf5ef; }
+button:disabled { opacity: .5; cursor: default; }
+button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid #408063; outline-offset: 2px; }
+main { max-width: 1200px; padding: 0 28px 24px; margin: auto; }
+header, .brand, .controls { display: flex; align-items: center; gap: 12px; }
+header { min-height: 82px; justify-content: space-between; flex-wrap: wrap; }
+.brand strong, .brand small { display: block; }
+.brand strong { font-size: 20px; letter-spacing: -.04em; }
+.brand small, .composer small { color: #52645b; }
+.logo { display: grid; place-items: center; width: 40px; height: 40px; background: #173d30; color: white; border-radius: 12px; font-weight: 700; }
+.layout { display: flex; gap: 16px; align-items: start; }
+.workspace, aside { background: #fff; border: 1px solid #dce4da; border-radius: 17px; }
+.workspace { flex: 1; min-width: 0; display: flex; flex-direction: column; height: calc(100dvh - 108px); min-height: 440px; overflow: hidden; }
+.conversation { flex: 1; overflow: auto; padding: 30px clamp(16px, 5vw, 64px); }
+.welcome { margin: clamp(25px, 10vh, 105px) auto 0; max-width: 580px; }
+.welcome h1 { margin: 5px 0; font-family: Georgia, serif; font-weight: 400; font-size: clamp(37px, 7vw, 68px); letter-spacing: -.055em; }
+.welcome p { color: #52645b; line-height: 1.5; }
+.eyebrow { font-size: .72rem; letter-spacing: .16em; font-weight: 750; }
+.examples { display: grid; gap: 8px; margin-top: 25px; }
+.examples button { display: flex; justify-content: space-between; text-align: left; }
+article { margin-bottom: 28px; }
+.customer { margin-left: auto; width: fit-content; max-width: 85%; padding: 12px 16px; border-radius: 13px 13px 3px 13px; background: #e6f0e8; }
+.customer, .assistant p { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
+.assistant strong { font-size: .9rem; }
+.steps { display: grid; gap: 6px; padding: 0; list-style: none; color: #52645b; font-size: .84rem; }
+.steps span { display: inline-grid; place-items: center; width: 19px; height: 19px; margin-right: 7px; border-radius: 50%; background: #edf2ed; }
+.steps .complete { background: #dfefe2; color: #286340; }
+.steps .failed { background: #fbeee0; color: #98481e; }
+.steps .running { animation: pulse 1s ease alternate infinite; }
+@keyframes pulse { to { background: #9ec2a8; } }
+.composer { border-top: 1px solid #e1e8df; padding: 15px clamp(12px, 4vw, 42px); }
+form { display: flex; gap: 7px; }
+form input { flex: 1; min-width: 0; border: 1px solid #d4ddd3; border-radius: 9px; padding: 12px; color: inherit; }
+.primary, .primary:hover:not(:disabled) { background: #173d30; color: white; border-color: #173d30; }
+.composer small { display: block; margin-top: 10px; text-align: center; }
+.voice { min-height: 44px; display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.voice button { margin-left: auto; }
+.wave { display: flex; align-items: center; gap: 2px; height: 38px; }
+.wave i { width: 3px; border-radius: 3px; background: #408063; }
+.notice { color: #89471f; font-size: .9rem; }
+aside { width: 320px; padding: 20px; max-height: calc(100dvh - 108px); overflow: auto; }
+aside h2 { margin: 0 0 18px; font-size: 1.15rem; }
+aside label { display: grid; gap: 7px; font-size: .85rem; }
+aside dl { display: grid; grid-template-columns: 1fr auto; gap: 8px; font-size: .85rem; }
+aside dd { margin: 0; font-variant-numeric: tabular-nums; }
+aside h3 { font-size: .9rem; }
+pre { background: #f1f5f0; padding: 9px; border-radius: 6px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .72rem; }
+@media (max-width: 760px) {
+  main { padding-inline: 10px; }
+  header { gap: 8px; padding-block: 10px; }
+  .layout { display: block; }
+  aside { width: auto; margin-top: 12px; max-height: none; }
+}
