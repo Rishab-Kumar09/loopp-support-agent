@@ -58,15 +58,15 @@ export async function runAgent({store, session, id, accountId, input, fault, emi
       throw error
     }
   }
-  function finish(response, intent = null) {
-    store.save(session,id,input,response,intent)
-    send(response)
+  async function finish(response, intent = null) {
+    const saved = await store.save(session,id,input,response,intent)
+    send(saved?.response ?? response)
   }
   async function escalate(reason) {
     const ref = await step('Create escalation ticket', () => store.escalate(session,id,reason))
-    finish(reason + ' I created demo support ticket ' + ref + '.')
+    return finish(reason + ' I created demo support ticket ' + ref + '.')
   }
-  const prior = store.prior(session,id)
+  const prior = await store.prior(session,id)
   if (prior) {
     if (prior.input !== input) throw new Error('Turn ID already used')
     send(prior.response)
@@ -76,7 +76,7 @@ export async function runAgent({store, session, id, accountId, input, fault, emi
   try {
     const account = await step('Verify account and contract', () => Object.hasOwn(accounts,accountId) ? accounts[accountId] : null)
     if (!account) return await escalate('I could not verify the demo account.')
-    const history = store.history(session)
+    const history = await store.history(session)
     const previousIntent = history.at(-1)?.intent
     const awaitingAmount = history.at(-1)?.response === amountQuestion && amountOnly.test(request)
     const continuation = Boolean(previousIntent && (followUp.test(request) || awaitingAmount))
@@ -112,7 +112,7 @@ export async function runAgent({store, session, id, accountId, input, fault, emi
       return store.refund(session,accountId,id,cents)
     })
     if (refund.turn !== id) return await escalate('This demo invoice has already been refunded.')
-    finish('I issued a simulated refund of $' + (refund.cents / 100).toFixed(2) + '. [Policy: ' + best.id + ']', best.intent)
+    return finish('I issued a simulated refund of $' + (refund.cents / 100).toFixed(2) + '. [Policy: ' + best.id + ']', best.intent)
   } catch (error) {
     signal.throwIfAborted()
     emit('warning', {message:error.message})
