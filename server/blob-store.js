@@ -32,6 +32,7 @@ export function blobStore(blobs, retrieve) {
       throw new Error('Session history changed concurrently')
     },
     refund: (session,account,turn,cents) => writeOnce('refunds/' + session + '/' + account,{turn,cents}),
+    findRefund: (session,account) => read('refunds/' + session + '/' + account),
     async escalate(session,turn,reason) {
       const ticket = await writeOnce('tickets/' + session + '/' + turn,{
         reason,reference:'SUP-' + turn.slice(0,8).toUpperCase()

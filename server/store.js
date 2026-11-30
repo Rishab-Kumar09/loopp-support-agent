@@ -59,6 +59,9 @@ export function openStore(path) {
       db.prepare('INSERT OR IGNORE INTO refunds VALUES (?,?,?,?)').run(session,account,turn,cents)
       return db.prepare('SELECT turn,cents FROM refunds WHERE session=? AND account=?').get(session,account)
     },
+    findRefund(session, account) {
+      return db.prepare('SELECT turn,cents FROM refunds WHERE session=? AND account=?').get(session,account)
+    },
     escalate(session, turn, reason) {
       const reference = 'SUP-' + turn.slice(0,8).toUpperCase()
       db.prepare('INSERT OR IGNORE INTO tickets VALUES (?,?,?,?)').run(session,turn,reason,reference)
